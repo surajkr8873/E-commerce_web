@@ -1,0 +1,125 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+  --gold: #d6b46a;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: #080808;
+  color: #fff;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: #d6b46a;
+  color: #080808;
+}
+
+::-webkit-scrollbar {
+  width: 9px;
+  height: 9px;
+}
+::-webkit-scrollbar-track {
+  background: #080808;
+}
+::-webkit-scrollbar-thumb {
+  background: #292929;
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #8c7440;
+}
+
+:focus-visible {
+  outline: 2px solid #d6b46a;
+  outline-offset: 3px;
+}
+
+@layer components {
+  .container-velmax {
+    @apply mx-auto w-full max-w-[1440px] px-5 sm:px-8 lg:px-12;
+  }
+  .eyebrow {
+    @apply text-[11px] font-medium uppercase tracking-luxe text-gold;
+  }
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-sm px-7 py-3.5 text-[11px] font-semibold uppercase tracking-luxe transition-all duration-300 disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .btn-gold {
+    @apply btn bg-gold text-ink hover:bg-gold-soft hover:shadow-gold;
+  }
+  .btn-outline {
+    @apply btn border border-white/25 text-white hover:border-gold hover:text-gold;
+  }
+  .btn-dark {
+    @apply btn bg-white/5 text-white hover:bg-white/10;
+  }
+  .link-gold {
+    @apply inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-luxe text-gold transition-colors hover:text-gold-soft;
+  }
+  .surface {
+    @apply border border-ink-line bg-ink-card;
+  }
+  .input {
+    @apply w-full rounded-sm border border-ink-line bg-ink-soft px-4 py-3.5 text-sm text-white placeholder:text-muted/50 transition-colors focus:border-gold focus:outline-none;
+  }
+  .label {
+    @apply mb-2 block text-[11px] font-medium uppercase tracking-[0.12em] text-muted;
+  }
+  .divider {
+    @apply h-px w-full bg-ink-line;
+  }
+  .skeleton {
+    @apply relative overflow-hidden bg-ink-elevate;
+  }
+  .skeleton::after {
+    content: '';
+    @apply absolute inset-0 -translate-x-full animate-shimmer bg-gradient-to-r from-transparent via-white/5 to-transparent;
+  }
+  .prose-velmax h2 {
+    @apply mt-10 font-display text-3xl text-white;
+  }
+  .prose-velmax h3 {
+    @apply mt-8 text-lg font-medium text-white;
+  }
+  .prose-velmax p {
+    @apply mt-4 leading-8 text-muted;
+  }
+  .prose-velmax ul {
+    @apply mt-4 list-disc space-y-2 pl-5 leading-8 text-muted;
+  }
+}
+
+.product-card {
+  @apply relative flex flex-col border border-ink-line bg-ink-card transition-all duration-500;
+}
+.product-card:hover {
+  @apply -translate-y-1 border-gold/40 shadow-card;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.animate-marquee {
+  animation: marquee 28s linear infinite;
+}

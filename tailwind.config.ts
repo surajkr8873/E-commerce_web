@@ -1,72 +1,47 @@
-import type { Config } from "tailwindcss";
+import type { Config } from 'tailwindcss';
 
 const config: Config = {
-  content: [
-    "./app/**/*.{js,ts,jsx,tsx,mdx}",
-    "./components/**/*.{js,ts,jsx,tsx,mdx}",
-    "./lib/**/*.{js,ts,jsx,tsx,mdx}",
-  ],
+  content: ['./src/**/*.{ts,tsx,mdx}'],
   theme: {
     extend: {
       colors: {
-        canvas: "#FAFAFA",
-        cream: "#F5F5F0",
-        ink: "#1A1A1A",
-        muted: "#6B6B6B",
-        accent: {
-          DEFAULT: "#2563EB",
-          dark: "#1D4ED8",
-          light: "#EFF4FF",
+        ink: {
+          DEFAULT: '#080808',
+          soft: '#0D0D0D',
+          card: '#151515',
+          elevate: '#1C1C1C',
+          line: '#292929',
         },
-        sale: "#DC2626",
-        success: "#16A34A",
-        line: "rgba(0,0,0,0.06)",
-        admin: "#F8F9FA",
+        gold: {
+          DEFAULT: '#D6B46A',
+          soft: '#E8D5A8',
+          dim: '#8C7440',
+        },
+        muted: '#A1A1A1',
       },
       fontFamily: {
-        sans: ["var(--font-inter)", "Inter", "system-ui", "sans-serif"],
-        serif: ["var(--font-playfair)", "Playfair Display", "Georgia", "serif"],
+        sans: ['var(--font-sans)', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+        display: ['var(--font-display)', 'Georgia', 'serif'],
+      },
+      letterSpacing: {
+        luxe: '0.18em',
       },
       boxShadow: {
-        card: "0 1px 3px rgba(0,0,0,0.04), 0 4px 12px rgba(0,0,0,0.03)",
-        lift: "0 8px 30px rgba(0,0,0,0.08), 0 2px 8px rgba(0,0,0,0.04)",
-        drawer: "-24px 0 60px rgba(0,0,0,0.12)",
-      },
-      maxWidth: {
-        content: "1440px",
-      },
-      spacing: {
-        18: "4.5rem",
-        22: "5.5rem",
-        30: "7.5rem",
+        gold: '0 12px 40px -16px rgba(214,180,106,0.35)',
+        card: '0 24px 60px -30px rgba(0,0,0,0.9)',
       },
       keyframes: {
         shimmer: {
-          "0%": { backgroundPosition: "-1000px 0" },
-          "100%": { backgroundPosition: "1000px 0" },
+          '100%': { transform: 'translateX(100%)' },
         },
-        "shimmer-sweep": {
-          "0%": { backgroundPosition: "200% center" },
-          "100%": { backgroundPosition: "-200% center" },
-        },
-        "pulse-soft": {
-          "0%, 100%": { opacity: "1" },
-          "50%": { opacity: "0.55" },
-        },
-        marquee: {
-          "0%": { transform: "translateX(0)" },
-          "100%": { transform: "translateX(-50%)" },
+        fadeUp: {
+          '0%': { opacity: '0', transform: 'translateY(12px)' },
+          '100%': { opacity: '1', transform: 'translateY(0)' },
         },
       },
       animation: {
-        shimmer: "shimmer 1.8s linear infinite",
-        "shimmer-sweep": "shimmer-sweep 2.2s linear infinite",
-        "pulse-soft": "pulse-soft 2.4s ease-in-out infinite",
-        marquee: "marquee 32s linear infinite",
-      },
-      transitionTimingFunction: {
-        editorial: "cubic-bezier(0.25, 0.1, 0.25, 1)",
-        product: "cubic-bezier(0.4, 0, 0.2, 1)",
+        shimmer: 'shimmer 1.8s infinite',
+        'fade-up': 'fadeUp 0.5s ease-out both',
       },
     },
   },
